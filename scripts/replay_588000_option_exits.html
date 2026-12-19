@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>588000 科创 50 认购期权 · T+3 退出实验</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f6;color:#172e3d;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#132e3e;color:white}
+main,header>div{max-width:1480px;padding:20px 3vw;margin:auto}
+main,.stack{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+header>div,.row,.options{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.options{justify-content:flex-start}
+header small,header a{color:#afdfd7}a{color:#006b66}h1,h2,p{margin:0}h1{font-size:23px}h2{font-size:17px}
+small,label,p{font-size:13px;color:#576f7e}p{margin-top:8px}
+section,details,.box{background:white;border-radius:10px;padding:18px;min-width:0;border:1px solid #d8e1e6}
+select,button{font:inherit;color:#183b49;background:white;border:1px solid #cbd9df;border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover,.active{background:#e4f5f0;color:#08665e;border-color:#69a7a0}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px;align-items:start;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+.stats div{padding:0 12px;border-left:2px solid #c7e5df}
+strong{display:block;font-size:23px;font-weight:600}
+.good{color:#b64035}.bad{color:#047565}.flag{color:#8a5014}
+.scroll{overflow:auto;margin-top:12px}
+table{white-space:nowrap;border-collapse:collapse;width:100%;font-size:13px;text-align:right}
+th,td{border-bottom:1px solid #e6edef;padding:8px 9px}th{font-size:12px;font-weight:500;color:#526c78;background:#eff4f6}
+th:first-child,td:first-child{text-align:left}td button{padding:2px 6px}
+tr:last-child td{border:0}tr:hover,.selected{background:#ebf6f4}
+svg{width:100%;display:block;margin:10px 0}svg text{font:12px "Segoe UI",sans-serif;fill:#526e7f}
+.note{background:#eaf4f4;color:#24505c;padding:10px 12px;border-radius:5px}
+.warning{background:#fff4e4;color:#794f17}
+summary{cursor:pointer;font-weight:600}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.research-sub{margin-top:18px}#fullCash details{margin-top:14px}
+.legend span:before{content:"";display:inline-block;width:16px;height:3px;margin:0 6px 3px 0;background:currentColor}
+@media(max-width:1080px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){main,header>div{padding:12px}section,details{padding:12px}.stats{grid-template-columns:1fr 1fr}h1{font-size:19px}strong{font-size:19px}select{max-width:70vw}}
+</style>
+<header><div><div><small>588000.SH　 /　 ETF 212.02% 基线　 /　 退出研究</small>
+<h1>科创 50 认购期权 · T+3 亏损退出与利润保护</h1></div>
+<a href="588000_etf21202_option_review.html">查看 19 个信号画像 ↗</a></div></header>
+<main>
+<section id="fullCash">
+<div class="row"><h2>5 万元单仓与额外 2.5 万元加仓</h2><div class="options">
+<label>信号 <select id="fullScope"><option value="all">全部主规则</option><option value="qualified">叠加高位过滤</option></select></label>
+<label>成交 <select id="fullExecution"><option value="volume">分钟量上限 10%</option><option value="uncapped">忽略容量的全仓理论值</option></select></label>
+<label>旧仓收益门槛 <select id="addThreshold"></select></label>
+</div></div>
+<p>两组均使用近月实值二档、30% 止损、T+3 分流、保本、减半、移动止盈和长假前禁开仓。主仓资金独立滚动。加仓每轮最多一次，按新信号重新选约，额外资金单独结算，每次投入取 2.5 万元与备用资金余额较低者。只要还有剩余合约，单仓版跳过新信号。若只剩加仓合约，加仓版继续等待平仓。分钟量有限时只买可成交张数，余额继续留在各自资金账户。</p>
+<div id="fullSummary"></div>
+<h2 class="research-sub">新信号出现时的旧仓收益</h2><div id="overlaps"></div>
+<p>按 14:55 前最后一根已完成的有成交分钟线，用含费买入成本和估算卖出净值计算。门槛看剩余合约的净浮盈，同时记录计入已兑现盈亏的整笔收益。加仓还需旧仓有临近报价、没有全平指令、当天通过所选过滤；同一主仓只补一次。</p>
+<h2 class="research-sub">加仓成交与各门槛对照</h2><div id="addRows"></div><div id="addSweep"></div>
+<details><summary>查看两种口径的逐笔开平仓</summary><div id="fullTrades"></div></details>
+</section>
+<div class="row"><div class="options">
+<label>合约 <select id="slot"></select></label>
+<label>方案 <select id="rule"></select></label>
+<label>硬止损 <select id="stop"></select></label>
+<label>开仓过滤 <select id="entryFilter"><option value="holiday">长假前禁开仓</option><option value="holiday_qualified">长假前禁开仓＋高位过滤</option><option value="base">原版对照</option></select></label>
+</div><small>信号区间 2023-06-05 至 2026-11-04 · 本地分钟数据</small></div>
+<section id="summary"></section>
+<section><h2>节前开仓复核</h2><div id="holidays"></div>
+<p>限制节前新开仓。复市当天按当日信号及所选过滤规则判断，节前信号不顺延。已有仓位继续按退出规则处理。</p></section>
+<div class="grid">
+<section><h2>日终权益 · 20 万元独立账户</h2>
+<div class="legend"><span style="color:#006d67">当前方案</span><span style="color:#ae670e">仅 T+3 分流</span><span style="color:#7382aa">持有对照</span></div>
+<div id="equity"></div><p id="hover" class="note"></p>
+<p>图中无持仓时权益保持不变。账户总收益按期初本金计算，最大回撤使用逐日收盘估值，未计盘中最大回撤。</p></section>
+<section><h2>T+3 分流到底贡献了多少</h2><div id="split"></div>
+<p>每行仅改变是否在第三个交易日亏损时退出。增量为开启分流后的累计收益率减去关闭分流的累计收益率。正值说明分流改善了这段回测的结果。</p></section>
+</div>
+<section><h2>退出规则逐项比较</h2><p id="caption"></p><div id="rules"></div></section>
+<section><h2>四档认购合约 · 同一退出方案</h2><p id="match"></p><div id="contracts"></div></section>
+<div class="grid">
+<section><h2>完整规则的 T+3 逐笔差额</h2><p id="differenceNote"></p><div id="difference"></div></section>
+<section><h2>当前方案的利润集中度</h2><div id="concentration"></div>
+<p>按开仓日从主账户流水中扣除指定交易，剩余交易不重新分配资金。两轮行情为 2024 年 9 月 26 日至 10 月 8 日及 2025 年 8 月。</p></section>
+</div>
+<div class="grid">
+<section><h2>资金、成交与行情集中度</h2><p>此表为独立情景，和共同日期列均按原版信号池、30% 硬止损重放。注明开仓过滤的行应用该过滤。无硬止损方案沿用原规则。</p><div id="profiles"></div></section>
+<div class="stack">
+<section><h2>初始止损敏感度</h2><div id="stops"></div></section>
+<section><h2>最差交易与实际止损</h2><div id="risk"></div></section>
+<section><h2>年度已实现盈亏</h2><div id="annual"></div><p>按各次卖出日期分摊买入成本，跨年持仓的浮动盈亏体现在权益图中。</p></section>
+</div></div>
+<section><div class="row"><h2>19 个信号 · 账户成交与跳过原因</h2><button id="export">导出成交流水 ↓</button></div>
+<p>选择信号日期查看分批退出记录。T+3 检查列显示当时剩余合约相对入场的净收益。此前已退出、提前到期或未观察到检查价格时留空。</p>
+<div id="orders"></div></section>
+<section id="fills"></section>
+<details open><summary>执行规则与局限</summary>
+<p>按先前画像中当日挂牌的 588000 标准认购合约选约。近月、次月按当日之后到期的期限排序。网格以最接近 14:55 现价的行权价为平值，向下取一档、两档。原基准取第二期限严格低于现价的最近一档。交易所日终风险指标没有用于入场或退出。</p>
+<p>主账户不复投，初始 20 万元，每个信号预算 1 万元，未平仓买入成本总额上限 4 万元，同一合约最多 40 张。默认允许每个信号新开一笔。单边滑点 0.55%，每边每张费用 2 元。按 14:56 起始的分钟收盘价含费估算整张数量，分钟成交量参与率上限 10%，向下取整。未成交的入场余量不追单，退出余量后续继续撮合。同合约同分钟共享额度，较早持仓先卖出，14:56 的新增买入先占用当分钟额度。无盘口及逐笔队列，模拟成交不保证实盘可得。</p>
+<p>持有对照最晚在 T+20 和到期前一交易日两者中较早的一天 14:50 开始卖出。固定 T+3 同样受提前到期限制。所有日期相对信号日计数。T+3 分流用当日 14:50 起第一根有成交的分钟线检查扣费后收益，若为负则从下一根成交分钟开始卖出。价格触发的止损、止盈也从下一根起执行，可能跨日或穿越止损价。预定退出直接从预定时刻开始撮合。</p>
+<p>保本在净收益达到 50% 后启动，回到 0% 或以下触发。净收益达到 100% 后，减半方案尝试卖出初始张数的一半，向下取整，只有 1 张时不减仓。追踪止盈在达到 200% 后启动，从峰值回落 40 个百分点时退出剩余部分。阈值按原始单张成本计算。MA5 / MA10 方案用次日起 ETF 14:55 价格和此前收盘价计算均线，跌至均线下方时从 14:56 开始退出，替代追踪止盈。</p>
+<p>剔除行情按信号日期分组，分别去掉 2024-09-26 至 2024-10-08、2025 年 8 月的信号。等权列每笔 2 张，忽略成交量上限，仅统计有入场价的事件。相邻信号会重叠。所有参数均在这批历史样本上探索，未做样本外验证。</p></details>
+</main>
+<script id="source" type="application/json">__EXIT_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById('source').textContent);
+const element=id=>document.getElementById(id);
+const put=(id,content)=>element(id).innerHTML=content;
+const number=(value,digits=2)=>value==null?'—':value.toLocaleString('zh-CN',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const pct=value=>value==null?'—':`${value>0?'+':''}${number(value)}%`;
+const signed=(value,unit='%')=>value==null?'—':`<span class="${value<0?'bad':value>0?'good':''}">${value>0?'+':''}${number(value)}${unit}</span>`;
+const metric=(label,value)=>`<div><small>${label}</small><strong>${value}</strong></div>`;
+const table=(headers,rows)=>`<div class="scroll"><table><thead><tr>${headers.map(title=>`<th>${title}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr class="${row.includes('SELECTED')?'selected':''}">${row.filter(value=>value!=='SELECTED').map(value=>`<td>${value}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const clock=value=>String(value).padStart(4,'0').replace(/(..)(..)/,'$1:$2');
+const btn=(field,value,text)=>`<button data-${field}="${value}">${text}</button>`;
+const maxLoss=summary=>number(summary.drawdown)+'%';
+const rate=summary=>summary.count?number(100*summary.wins/summary.count,1)+'%':'—';
+const key=(name,limit)=>name+(data.variable.includes(name)?limit:'');
+const entryList=account=>[...account.trades,...account.skips].sort((first,second)=>first.day.localeCompare(second.day));
+let chosenDay='',account;
+function drawFullCash(){
+  const scope=element('fullScope').value,execution=element('fullExecution').value;
+  const cases=data.full_cash[scope][execution],threshold=element('addThreshold').value;
+  const single=cases.single,added=cases[threshold],topUp=added.trades.filter(trade=>trade.fund==='add');
+  const matchedCapital=data.full_capital+data.add_capital;
+  let peak=matchedCapital,maxDrop=0;
+  for(const [,value] of single.curve){
+    const total=value+data.add_capital;
+    peak=Math.max(peak,total);
+    maxDrop=Math.max(maxDrop,100*(1-total/peak));
+  }
+  put('fullSummary',table(['方案','投入本金','主仓期末','加仓资金期末','组合期末','累计收益','最大日终回撤','成交笔数'],
+    [['单仓全仓',single],['额外资金加仓',added]].map(([name,{summary:result}])=>[
+      name,number(result.capital),number(result.main),result.add?number(result.add):'—',number(result.end),
+      signed(result.total),maxLoss(result),result.count
+    ]))+`<p class="note">按相同 ${number(matchedCapital,0)} 元比较，单仓版另有 ${number(data.add_capital,0)} 元闲置，期末 ${number(single.summary.end+data.add_capital)} 元，收益 ${signed(single.summary.pnl*100/matchedCapital)}，回撤 ${number(maxDrop)}%。加仓版期末 ${number(added.summary.end)} 元，差额 ${signed(added.summary.pnl-single.summary.pnl,' 元')}。</p>`);
+  const baseline=new Map(single.overlaps.map(item=>[item.day,item]));
+  const replays=new Map(added.overlaps.map(item=>[item.day,item]));
+  put('overlaps',table(['新信号日','旧仓开仓日','估价分钟','剩余 / 初始张数','剩余合约浮盈','含已兑现收益','单仓决定','加仓版决定'],
+    [...new Set([...baseline.keys(),...replays.keys()])].sort().map(day=>{
+      const previous=baseline.get(day),current=replays.get(day);
+      const old=(previous??current).old[0];
+      return [day,old.day,clock(old.mark_time.slice(-4)),`${old.qty} / ${old.original_qty}`,signed(old.remaining_pct),signed(old.total_pct),
+        previous?.action??'空仓',current?.action??'空仓'];
+    })));
+  put('addRows',topUp.length?table(['加仓信号日','原主仓日期','合约代码','张数','买入成本','最后卖出','净利润','净收益率'],
+    topUp.map(trade=>[trade.day,trade.parent,trade.code,trade.qty,number(trade.cost),trade.fills.at(-1).day,
+      signed(trade.pnl,' 元'),signed(trade.return_pct)])):'<p>该门槛下没有加仓成交。</p>');
+  put('addSweep',table(['旧仓浮盈门槛','加仓次数','期末组合资金','较同本金单仓增益','组合累计收益','最大日终回撤'],
+    data.add_thresholds.map(value=>{
+      const result=cases[value].summary;
+      return [btn('add',value,value?`${value}%`:'大于 0%'),result.added,number(result.end),
+        signed(result.pnl-single.summary.pnl,' 元'),signed(result.total),maxLoss(result),...(String(value)===threshold?['SELECTED']:[])];
+    })));
+  put('fullTrades',table(['方案','信号日','资金来源','合约','张数','买入成本','最后卖出','盈亏（元）','退出 / 跳过原因'],
+    [['单仓',single],['加仓版',added]].flatMap(([name,sample])=>entryList(sample).map(item=>item.fills?
+      [name,item.day,item.fund==='add'?'加仓资金':'主仓资金',item.code,item.qty,number(item.cost),item.fills.at(-1).day,
+        signed(item.pnl,''),item.fills.at(-1).reason]:
+      [name,item.day,'—',item.code,'—','—','—','—',item.reason]))));
+}
+function graph(selected,split,hold){
+  const curves=[selected,split,hold].map(item=>new Map(item.curve.map(row=>[row[0],row[1]])));
+  const values=curves.flatMap(curve=>[...curve.values()]).concat(data.capital);
+  const minimum=Math.min(...values)*.985,maximum=Math.max(...values)*1.015;
+  const start=Date.parse('2024-02-25'),end=Date.parse('2026-06-05');
+  const horizontal=date=>68+(Date.parse(date)-start)/(end-start)*666;
+  const height=value=>212-(value-minimum)/(maximum-minimum)*192;
+  const stamps=[...new Set(curves.flatMap(curve=>[...curve.keys()]))].sort();
+  const balances=curves.map(curve=>{
+    let last=data.capital;
+    return stamps.map(stamp=>last=curve.get(stamp)??last);
+  });
+  let body='';
+  for(let tick=0;tick<=4;tick++){
+    const amount=minimum+(maximum-minimum)*tick/4;
+    body+=`<path d="M68 ${height(amount)}H734" stroke="#e2e9eb"/><text x="61" y="${height(amount)+4}" text-anchor="end">${number(amount/10000,1)} 万</text>`;
+  }
+  for(const stamp of ['2024-03','2024-09','2025-03','2025-09','2026-03'])body+=`<text x="${horizontal(stamp+'-01')}" y="237" text-anchor="middle">${stamp}</text>`;
+  for(const index of [2,1,0]){
+    let path=`M68 ${height(data.capital)}`;
+    stamps.forEach((stamp,pos)=>{path+=`H${horizontal(stamp)}V${height(balances[index][pos])}`;});
+    body+=`<path d="${path}H734" stroke="${['#006d67','#ae670e','#7382aa'][index]}" fill="none" stroke-width="${index===0?2.5:1.7}"/>`;
+  }
+  put('equity',`<svg viewBox="0 0 750 250" role="img" aria-label="日终权益"><g>${body}</g><path id="cursor" stroke="#263c4e" stroke-dasharray="3 3"/></svg>`);
+  const svg=element('equity').firstChild;
+  function show(index){
+    element('cursor').setAttribute('d',`M${horizontal(stamps[index])} 15V212`);
+    put('hover',`${stamps[index]}　当前 ${number(balances[0][index])} 元　分流 ${number(balances[1][index])} 元　持有 ${number(balances[2][index])} 元`);
+  }
+  svg.onpointermove=event=>{
+    const pos=(event.clientX-svg.getBoundingClientRect().left)*750/svg.getBoundingClientRect().width;
+    show(stamps.reduce((best,stamp,index)=>Math.abs(horizontal(stamp)-pos)<Math.abs(horizontal(stamps[best])-pos)?index:best,0));
+  };
+  show(stamps.length-1);
+}
+function fills(day){
+  const trade=account.trades.find(item=>item.day===day);
+  chosenDay=day;
+  if(!trade){
+    put('fills',`<h2>${day}　未开仓</h2><p>${account.skips.find(item=>item.day===day)?.reason}</p>`);
+    return;
+  }
+  put('fills',`<h2>${day}　${trade.code}　购 ${number(trade.strike,3)}　${trade.expiry} 到期</h2>
+    <p>14:56 买入 ${trade.qty} 张，分钟成交 ${trade.volume} 张，原始价 ${number(trade.price,4)}，含费成本 ${number(trade.cost)} 元。累计卖出净回款 ${number(trade.proceeds)} 元，盈亏 ${signed(trade.pnl,' 元')}。</p>
+    ${table(['触发时点','卖出日期','分钟','原因','张数','当分钟量','原始价','该批净收益'],trade.fills.map(fill=>[fill.decision,fill.day,clock(fill.minute),fill.reason,fill.qty,fill.volume,number(fill.price,4),signed(fill.net)]))}`);
+}
+function render(){
+  const slot=element('slot').value,rule=element('rule').value,limit=Number(element('stop').value);
+  const selected=key(rule,limit),filter=element('entryFilter').value;
+  const base=data.cases[slot][filter];
+  element('stop').disabled=!data.variable.includes(rule);
+  account=base[selected];
+  const result=account.summary;
+  const worst=[...account.trades].sort((first,second)=>first.return_pct-second.return_pct)[0];
+  const maxDD=account.curve.reduce((previous,row)=>previous[2]>row[2]?previous:row);
+  put('summary',`<div class="row"><h2>${slot}　·　${data.rules[rule]}${data.variable.includes(rule)?'　·　硬止损 '+limit+'%':''}</h2><small>每笔 1 万元预算　/　分钟量上限 10%　/　单边滑点 0.55%</small></div>
+    <div class="stats">${metric('账户累计收益',signed(result.total))}${metric('最大日终回撤',maxLoss(result))}${metric('已实现盈亏',signed(result.pnl,' 元'))}${metric('盈利 / 成交 / 信号',`${result.wins} / ${result.count} / 19`)}${metric('胜率',rate(result))}</div>
+    <p class="note">累计收益 = ${number(result.pnl)} 元 ÷ ${number(data.capital,0)} 元初始资金。单笔固定预算 1 万元，不复投。总买入成本上限 4 万元，实际峰值 ${number(result.peak_cost)} 元。最多同时持有 ${result.positions} 笔。最大日终回撤发生在 ${maxDD[0]}。单笔亏损至少 50% 的有 ${result.deep} 笔，净赚至少 100% 的有 ${result.doubles} 笔。</p>`);
+  put('holidays',`<p>按上交所交易间隔，节前最后交易日之后连续休市至少 ${data.long_break} 个自然日，跳过该日信号。以下为全部命中日期。</p>`+
+    table(['信号日','复市日','连续休市天数','原版账户盈亏（元）'],data.holiday_days.map(item=>{
+      const trade=data.cases[slot].base[selected].trades.find(trade=>trade.day===item.day);
+      return [item.day,item.next_day,item.break_days,signed(trade?.pnl,'')];
+    })));
+  graph(account,base.split,base.hold);
+  put('split',table(['比较条件','关闭','开启','增量（百分点）'],[['无止损','hold','split'],['仅硬止损','stop','stop_split'],['完整规则','no_split','full']].map(([label,off,on])=>{
+    const first=base[key(off,limit)].summary,second=base[key(on,limit)].summary;
+    return [label==='无止损'?label:`${label} ${limit}%`,signed(first.total),signed(second.total),signed(second.total-first.total,'')];
+  })));
+  put('caption',`硬止损方案按 ${limit}% 比较。等权列使用原版信号池和无容量限制的逐笔平均收益。其他列使用所选开仓过滤及主账户资金约束。`);
+  put('rules',table(['点击切换方案','笔数','胜率','累计收益','最大日终回撤','单笔中位数','亏损 ≥ 50%','盈利 ≥ 100%','等权均值','等权笔数'],Object.entries(data.rules).map(([name,label])=>{
+    const result=base[key(name,limit)].summary,equal=data.cases[slot].equal[key(name,limit)].summary;
+    return [btn('rule',name,label),result.count,rate(result),signed(result.total),maxLoss(result),signed(result.median),result.deep,result.doubles,signed(equal.avg),equal.count,...(name===rule?['SELECTED']:[])];
+  })));
+  put('match',`四档各自可成交的日期不同。共同日期列使用原版信号池中的 ${data.common.length} 个共同有入场容量的信号，硬止损方案统一按 30% 比较。`);
+  put('contracts',table(['合约','笔数','累计收益','最大日终回撤','盈亏（元）','共同日期收益','共同日期回撤'],data.slots.map(name=>{
+    const result=data.cases[name][filter][selected].summary,matched=data.cases[name].common[key(rule,30)].summary;
+    return [btn('slot',name,name),result.count,signed(result.total),maxLoss(result),signed(result.pnl,''),signed(matched.total),maxLoss(matched),...(name===slot?['SELECTED']:[])];
+  }))+`<p>${data.common.join('　')}</p>`);
+  const enabled=base[key('full',limit)],disabled=base[key('no_split',limit)];
+  const pnlByDay=sample=>new Map(sample.trades.map(item=>[item.day,item.pnl]));
+  const on=pnlByDay(enabled),off=pnlByDay(disabled);
+  const differences=[...new Set([...on.keys(),...off.keys()])].sort().map(day=>[day,off.get(day)??0,on.get(day)??0]).filter(([,before,after])=>Math.abs(after-before)>.00001);
+  put('differenceNote',`固定比较 ${slot}、${limit}% 止损、保本、减半和追踪。仅显示开关分流后盈亏变化的 ${differences.length} 笔，合计变化 ${signed(enabled.summary.pnl-disabled.summary.pnl,' 元')}。`);
+  put('difference',table(['信号日','关闭分流（元）','开启分流（元）','差额（元）'],differences.map(([day,before,after])=>[day,signed(before,''),signed(after,''),signed(after-before,'')])));
+  const best=account.trades.reduce((prev,item)=>item.pnl>prev.pnl?item:prev);
+  const outside=account.trades.filter(item=>!(item.day>='2024-09-26'&&item.day<='2024-10-08')&&!item.day.startsWith('2025-08'));
+  const slices=[['全部成交',account.trades],['扣除最高一笔 '+best.day,account.trades.filter(item=>item!==best)],['扣除两轮行情',outside],['再扣除 2026 年信号',outside.filter(item=>item.day<'2026')]];
+  put('concentration',table(['样本','剩余笔数','盈亏（元）','占初始本金'],slices.map(([name,trades])=>{
+    const profit=trades.reduce((sum,item)=>sum+item.pnl,0);
+    return [name,trades.length,signed(profit,''),signed(100*profit/data.capital)];
+  })));
+  put('profiles',table(['情景','笔数','收益','日终回撤','峰值占用（元）'],Object.entries(data.profiles).filter(([id])=>!['equal','common'].includes(id)).map(([id,label])=>{
+    const result=data.cases[slot][id][key(rule,30)].summary;
+    return [label,result.count,signed(result.total),maxLoss(result),number(result.peak_cost,0)];
+  })));
+  put('stops',data.variable.includes(rule)?table(['止损','累计收益','最大日终回撤','胜率'],data.stops.map(stop=>{
+    const result=base[key(rule,stop)].summary;
+    return [btn('stop',stop,stop+'%'),signed(result.total),maxLoss(result),rate(result),...(stop===limit?['SELECTED']:[])];
+  })):'<p>当前对照方案没有硬止损。</p>');
+  put('risk',`<p class="note warning">${worst.day} 开仓，${worst.fills.at(-1).day} 最后卖出，单笔收益 ${pct(worst.return_pct)}，盈亏 ${number(worst.pnl)} 元。${worst.fills.at(-1).reason==='硬止损'?'止损阈值只决定何时发出退出信号，跳空与容量不足会改变成交结果。':''}</p>
+    <p>${btn('day',worst.day,'查看分批成交 ↓')}</p>`);
+  const annual={};
+  for(const trade of account.trades)for(const fill of trade.fills){
+    const year=fill.day.slice(0,4);
+    annual[year]=(annual[year]??0)+fill.qty*(Math.max(0,fill.price*trade.multiplier*.9945-2)-trade.paid);
+  }
+  put('annual',table(['年度','盈亏','占初始资金'],Object.entries(annual).map(([year,value])=>[year,signed(value,' 元'),signed(value*100/data.capital)])));
+  put('orders',table(['信号日','合约代码','张数','买入成本','T+3 检查','最后卖出','最后退出原因','卖出次数','盈亏（元）','净收益'],entryList(account).map(item=>item.fills?
+    [btn('day',item.day,item.day),item.code,item.qty,number(item.cost),signed(item.check),item.fills.at(-1).day,item.fills.at(-1).reason,item.fills.length,signed(item.pnl,''),signed(item.return_pct)]:
+    [btn('day',item.day,item.day),item.code,'—','—','—','—',item.reason,'—','—','—'])));
+  fills(chosenDay||worst.day);
+}
+function download(){
+  const rows=[['信号日期','代码','动作','日期','分钟','张数','原始价','分钟量','原因','触发时点','含费净现金流']];
+  for(const item of entryList(account)){
+    if(!item.fills){rows.push([item.day,item.code,'跳过','','','','','',item.reason,'','']);continue;}
+    rows.push([item.day,item.code,'买入',item.day,'14:56',item.qty,item.price,item.volume,'信号','14:55',-item.cost]);
+    for(const fill of item.fills)rows.push([item.day,item.code,'卖出',fill.day,clock(fill.minute),fill.qty,fill.price,fill.volume,fill.reason,fill.decision,fill.qty*Math.max(0,fill.price*item.multiplier*.9945-2)]);
+  }
+  const href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=href;
+  link.download=`588000_${element('slot').value}_${element('entryFilter').value}_${key(element('rule').value,element('stop').value)}.csv`;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(href),1000);
+}
+put('slot',data.slots.map(name=>`<option>${name}</option>`).join(''));
+put('addThreshold',data.add_thresholds.map(value=>`<option value="${value}">${value?value+'%':'大于 0%'}</option>`).join(''));
+element('addThreshold').value='20';
+put('rule',Object.entries(data.rules).map(([name,label])=>`<option value="${name}">${label}</option>`).join(''));
+put('stop',data.stops.map(stop=>`<option value="${stop}">${stop}%</option>`).join(''));
+element('slot').value='近月实二';
+element('rule').value='full';
+element('stop').value='30';
+document.onchange=event=>{
+  if(event.target.closest('#fullCash'))return drawFullCash();
+  chosenDay='';render();
+};
+document.onclick=event=>{
+  const target=event.target.closest('button');
+  if(!target)return;
+  if(target.dataset.add){
+    element('addThreshold').value=target.dataset.add;
+    return drawFullCash();
+  }
+  if(target.id==='export')return download();
+  if(target.dataset.day){
+    fills(target.dataset.day);
+    element('fills').scrollIntoView({block:'center'});
+    return;
+  }
+  for(const field of ['rule','slot','stop'])if(target.dataset[field])element(field).value=target.dataset[field];
+  chosenDay='';
+  render();
+  window.scrollTo(0,0);
+};
+render();
+drawFullCash();
+</script>
+</html>

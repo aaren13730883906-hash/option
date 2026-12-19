@@ -174,7 +174,9 @@ def long_exhaustion_score(
     return result
 
 
-def find_opening_breakout(etf1: pd.DataFrame, daily_direction: str, args: argparse.Namespace) -> dict[str, Any] | None:
+def find_opening_breakout(
+    etf1: pd.DataFrame, daily_direction: str, args: argparse.Namespace, *, completed_minutes: bool = False,
+) -> dict[str, Any] | None:
     first5 = etf1[(etf1["time"] >= "09:30") & (etf1["time"] <= "09:34")].copy()
     if len(first5) < 5:
         return None
@@ -212,7 +214,11 @@ def find_opening_breakout(etf1: pd.DataFrame, daily_direction: str, args: argpar
             stand_count = int((future["close"] < l).sum())
         if stand_count < 2:
             continue
-        entry_time = max(pd.Timestamp(row.datetime) + pd.Timedelta(minutes=3), pd.Timestamp(f"{row.trade_date} 09:40"))
+        earliest = pd.Timestamp(f"{row.trade_date} 09:40")
+        if completed_minutes:
+            entry_time = max(pd.Timestamp(future["datetime"].iloc[-1]) + pd.Timedelta(minutes=1), earliest)
+        else:
+            entry_time = max(pd.Timestamp(row.datetime) + pd.Timedelta(minutes=3), earliest)
         if entry_time > pd.Timestamp(f"{row.trade_date} 09:45"):
             continue
         return {
