@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>588000 · 科创 50 认购期权信号复盘</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172b3d;--muted:#5c7080;--edge:#dce3e6;--accent:#006d67;--up:#bd4437;--down:#087968;--amber:#b66b0d}
+body{margin:0;background:#f1f4f5;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#122d3c;color:white}header>div,main{max-width:1640px;margin:auto;padding:18px 3vw}
+.row,header>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:22px;font-weight:600;letter-spacing:.5px}h2{font-size:19px}h3{font-size:15px}
+header small{color:#a7d8d1;letter-spacing:2px;font-weight:600}small,.sub,summary,label{font-size:12px;color:var(--muted)}
+nav,.switch{display:inline-flex;border-radius:8px;padding:3px;background:#e8eef0}nav{background:#284655}
+button,select{font:inherit;border:1px solid var(--edge);background:#fff;border-radius:6px;color:inherit;padding:6px 10px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+nav button,.switch button{border:0;background:transparent;padding:7px 15px}nav button:hover{color:white}
+nav .active,nav .active:hover,.switch .active{background:#fff;color:var(--accent);font-weight:650;box-shadow:0 1px 3px #142c3d18}
+label select{margin-left:6px;font-size:14px;color:var(--ink)}
+main{display:grid;gap:14px}section,article,aside,details{background:white;border:1px solid var(--edge);border-radius:10px;padding:16px;min-width:0}
+.layout{display:grid;grid-template-columns:214px minmax(0,1fr);align-items:start;gap:14px}
+.stack{display:grid;gap:14px;min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+aside{padding:12px 8px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}aside p{padding:4px 7px}
+.pick{width:100%;display:grid;align-items:center;grid-template-columns:1fr 36px 15px;gap:3px;font-size:13px;text-align:left;border:0;border-radius:5px;padding:7px 8px}
+.pick.active,.chosen{background:#dff2ee;color:#005d58;font-weight:650}.pick i{font-style:normal;color:var(--amber)}
+.tag{display:inline-block;font-size:12px;background:#e5f2f1;color:var(--accent);border-radius:5px;padding:2px 7px;font-weight:500;vertical-align:middle}
+.warn{background:#fff3df;color:#86530c}.info{font-size:13px;padding:10px 12px;border-radius:6px;background:#eff5f7;color:#385265;line-height:1.8}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.metric{border-left:2px solid #d2e5e5;padding:0 10px}.metric strong{display:block;font-size:20px;line-height:1.5;font-weight:600}
+.up{color:var(--up)}.down{color:var(--down)}.scroll{overflow:auto;max-height:550px}
+table{width:100%;text-align:right;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:13px}
+td,th{padding:8px 9px;border-bottom:1px solid #e5ebec}th{position:sticky;top:0;background:#f2f6f7;color:var(--muted);font-size:12px;font-weight:500;z-index:1}
+td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}tbody tr:hover{background:#f1f7f7}td button{padding:1px 6px;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin:9px 0}.legend span:before{content:"";display:inline-block;width:12px;height:3px;margin:0 4px 3px 0;background:currentColor}
+svg{display:block;width:100%;overflow:visible}svg text{font:11px "Segoe UI","Microsoft YaHei";fill:#58717e}
+.hint{font-size:12px;min-height:42px;padding:6px 8px;background:#f4f7f8;border-radius:5px}
+article>p,section>p,.scroll{margin-top:10px}details p{font-size:13px;margin:8px 0;color:#445c6b}summary{cursor:pointer;font-size:14px;font-weight:600}
+.controls{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}.gap{margin-top:14px}.mobile{display:none}
+[hidden]{display:none!important}
+@media(max-width:1180px){.layout{grid-template-columns:178px minmax(0,1fr)}.grid{grid-template-columns:1fr}.metric strong{font-size:18px}}
+@media(max-width:800px){.layout{grid-template-columns:100%}aside{display:none}.mobile{display:block}main,header>div{padding:12px}article,section{padding:12px}h1{font-size:19px}.switch button{padding:6px 8px}.metrics{grid-template-columns:1fr 1fr}.grid,.stack,main{gap:10px}td,th{padding:7px}label select{max-width:66vw}}
+</style>
+<header><div><div><small>588000.SH　 /　 212.02% ETF 基线</small><h1>科创 50 认购期权 · 信号复盘</h1></div>
+<nav><button id="detailTab" class="active">逐日复盘</button><button id="compareTab">全样本对比</button></nav></div></header>
+<main>
+<div class="row"><div class="controls">
+<label>信号池<select id="pool"><option value="all">全部主规则</option><option value="pass">独立开仓合格</option><option value="skip">高位过滤</option></select></label>
+<label>合约<select id="slot"></select></label>
+<label>观察日<select id="horizon"></select></label>
+<div class="switch"><button id="early" class="active">当日尾盘</button><button id="late">次日早盘</button></div>
+</div><button id="download">导出逐日明细 ↓</button></div>
+<div id="detail" class="layout"><aside id="list"></aside>
+<div class="stack">
+<div class="mobile"><label>信号日期<select id="mobileDay"></select></label></div>
+<section id="profile"></section>
+<div class="grid">
+<article><div class="row"><h3>ETF 日线与成交量</h3><small>信号前 45 日至后 20 日</small></div>
+<div id="maLegend" class="legend"></div><div id="candles"></div><div class="hint" id="candleHint"></div></article>
+<article><div class="row"><h3>相同合约 · 两种入场时间</h3><small>每张权利金净收益</small></div>
+<div id="returnLegend" class="legend"></div><div id="returns"></div><div class="hint" id="returnHint"></div></article>
+</div>
+<section id="contract"></section>
+<article><div class="row"><h3>同一信号 · 三个期限的收益路径</h3><small id="termNote"></small></div>
+<div id="termLegend" class="legend"></div><div id="termChart"></div><div class="hint" id="termHint"></div></article>
+<div class="grid">
+<article><h3>首次触及目标与此前浮亏</h3><div id="hits"></div></article>
+<article><h3>市场与合约隐含波动率</h3><div id="ivLegend" class="legend"></div><div id="ivChart"></div><div class="hint" id="ivHint"></div></article>
+</div>
+<article><div class="row"><h3>合约横向比较</h3><small>选择行首合约可切换上方图表</small></div><div id="chain"></div></article>
+<article><h3>逐日路径与日终风险指标</h3><div id="daily"></div></article>
+</div></div>
+<div class="stack" id="compare" hidden></div>
+<details id="method"><summary>数据来源、选约规则与模拟限制</summary>
+<p>信号范围为 2023-06-05 至 2026-11-04。588000 每日 14:55 观察，保留通过量价条件、市场门槛和趋势的日期。R242 / R288 标签按独立新开仓计算。2023 年没有完整信号。a 表示放量突破，b 表示底部放量反转，c 表示持续放量上涨。</p>
+<p>合约取自当日上交所风险指标文件中的 588000 标准认购合约，核对本地合约代码、行权价、乘数与到期日。仅使用当日挂牌名单，未使用日终希腊值选约。按当日之后到期的前三个挂牌期限排序，分别标为近月、次月、首季月，实际日期以表内到期日为准。到期日当天不选择该日到期的合约。平值取离 14:55 现价最近的行权价，等距取较低价，向下两档为实一、实二，向上两档为虚一、虚二。原基准为第二期限严格低于现价的最近行权价，可与网格平值或实一重合。</p>
+<p>本地期权分钟归档使用分钟起始标签。尾盘只取 14:56，次日取 09:46–09:49 第一根有成交的分钟线，退出取指定日 14:50–14:56 第一根有成交的分钟线。两组均用同一张合约的分钟收盘价估算。每边滑点 0.55%，每边费 2 元/张。净收益按扣费后卖出款除以含费买入款再减 1 计算。缺成交不填价，合约到期后不展期，不假设行权。观察日从信号日算起，T+1 的次日买入方案当天退出。</p>
+<p>期权极值取入场分钟结束后至 T+20 或到期日收盘，有成交分钟的收盘价，包含退出观察窗之后的分钟。回吐仅比较退出当时与此前的最高净收益。目标前浮亏以入场成本为基准，只有盈利时记为零。极值不代表可成交的退出价。ETF 涨幅从 14:55 至各日收盘，极值用 14:55 后至各日收盘的分钟收盘价。ETF 分钟线按结束时间标记。两种产品未做同时成交假设。</p>
+<p>盘中均线变化为相对前一交易日收盘均线的价格差。前期涨幅截至信号时点，突破幅度相对前 20 日最高价。日 K 线、IV 与希腊值均为日终回顾，IV 分位取本地市场 IV 的滚动 252 日字段，历史不足时可能采用短窗口。表中希腊值沿用上交所日终字段的原始单位。页面的统计均为信号等权，不合并重叠持仓。没有验证盘口深度、实际排队、账户容量或样本外表现。</p>
+<p>本地来源包括 588000_etf21202_signals_rule.csv、etf_daily_588000_588080.csv、kcb_market_iv_daily.csv、risk_indicator_sse、华夏上证科创板50ETF 合约信息与 ETF、期权分钟归档。</p>
+</details>
+</main>
+<script id="source" type="application/json">__REVIEW_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById('source').textContent);
+const byId=id=>document.getElementById(id);
+const put=(id,value)=>byId(id).innerHTML=value;
+const valid=value=>typeof value==='number'&&Number.isFinite(value);
+const num=(value,digits=2)=>valid(value)?value.toFixed(digits):'—';
+const pct=(value,digits=2)=>valid(value)?(value>0?'+':'')+num(value,digits)+'%':'—';
+const ratio=value=>valid(value)?num(100*value,1)+'%':'—';
+const color=value=>`<span class="${value>0?'up':value<0?'down':''}">${pct(value)}</span>`;
+const metric=(name,value,note='')=>`<div class="metric"><small>${name}</small><strong>${value}</strong><small>${note}</small></div>`;
+const table=(heads,rows)=>`<div class="scroll"><table><thead><tr>${heads.map(head=>`<th>${head}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const regimes={bull:'牛市',bear:'熊市',choppy:'震荡市'};
+const reference=data.slots[0];
+let selected=data.events[0],slot=reference,step=3,mode=0,overview=false;
+const group=()=>data.events.filter(event=>byId('pool').value==='all'||event.signal.entry_qualified===Number(byId('pool').value==='pass'));
+const option=(event,key=slot)=>event.options[event.chosen[key]];
+const getNet=(event,key=slot,day=step,side=mode)=>option(event,key)?.path[day]?.net[side]??null;
+const cause=(contract,side=mode,day=step)=>!contract?'无对应档位':!contract.entries[side]?'入场无成交':!contract.path[day]?'已到期':!contract.path[day].exit?'退出无成交':'';
+const trade=entry=>entry?`${entry[0].slice(5)} · ${num(entry[1],4)} 元 · ${entry[2]} 张`:'窗口无成交';
+const relative=offset=>offset===0?'T':`T${offset>0?'+':''}${offset}`;
+const legend=(id,entries)=>put(id,entries.map(([name,tint])=>`<span style="color:${tint}">${name}</span>`).join(''));
+const lineColors=['#007a75','#bb660f','#6258ac'];
+const axis=(left,right,height,top,bottom)=>`<path d="M${left} ${top}V${height-bottom}H${right}" stroke="#cbd8dd" fill="none"/>`;
+function chart(id,values,series,labels,tip,callback,candles=false){
+  const width=id==='termChart'&&window.innerWidth>1100?1040:560,height=id==='ivChart'?173:272,left=54,right=width-17,top=12,bottom=candles?78:30;
+  const floor=height-bottom,count=labels.length;
+  const low=Math.min(...values),high=Math.max(...values),pad=(high-low||1)*.08;
+  const pos=index=>left+(index+.5)*(right-left)/count;
+  const level=value=>top+(high+pad-value)/(high-low+2*pad)*(floor-top);
+  let drawing=axis(left,right,height,top,bottom);
+  for(let tick=0;tick<=4;tick++){
+    const value=low+(high-low)*tick/4,vertical=level(value);
+    drawing+=`<path d="M${left} ${vertical}H${right}" stroke="#e6ecee"/><text x="${left-6}" y="${vertical+4}" text-anchor="end">${candles?num(value,3):num(value,1)+'%'}</text>`;
+  }
+  if(low<0&&high>0)drawing+=`<path d="M${left} ${level(0)}H${right}" stroke="#8699a2" stroke-dasharray="3 3"/>`;
+  if(candles){
+    const maxVol=Math.max(...selected.chart.map(bar=>bar[5]));
+    selected.chart.forEach((bar,index)=>{
+      const tint=bar[4]>=bar[1]?'#c35244':'#168378',size=bar[5]/maxVol*41;
+      drawing+=`<path d="M${pos(index)} ${level(bar[2])}V${level(bar[3])}" stroke="${tint}"/><rect x="${pos(index)-2.4}" y="${level(Math.max(bar[1],bar[4]))}" width="4.8" height="${Math.max(1,Math.abs(level(bar[4])-level(bar[1])))}" fill="${tint}"/><rect x="${pos(index)-2.4}" y="${height-27-size}" width="4.8" height="${size}" fill="${tint}" opacity=".7"/>`;
+    });
+  }
+  const marker=pos(candles?45:step);
+  drawing+=`<path d="M${marker} ${top}V${height-24}" stroke="#8e7948" stroke-dasharray="4 3"/>`;
+  labels.forEach((label,index)=>{
+    if(candles?[0,12,23,34,45,55,65].includes(index):index%5===0)
+      drawing+=`<text x="${pos(index)}" y="${height-7}" text-anchor="middle">${label}</text>`;
+  });
+  series.forEach(([points,tint])=>{
+    let path='',markers='';
+    points.forEach((value,index)=>{
+      if(!valid(value))return;
+      path+=(valid(points[index-1])?'L':'M')+pos(index)+' '+level(value);
+      if(!candles)markers+=`<circle cx="${pos(index)}" cy="${level(value)}" r="2.8" fill="${tint}"/>`;
+    });
+    if(path)drawing+=`<path d="${path}" fill="none" stroke="${tint}" stroke-width="${candles?1.4:2}" stroke-linejoin="round"/>${markers}`;
+  });
+  put(id,`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${byId(id).closest('article').querySelector('h3').textContent}">${drawing}<path class="cursor" stroke="#234355" opacity=".6"/></svg>`);
+  const svg=byId(id).querySelector('svg');
+  function show(index){
+    svg.querySelector('.cursor').setAttribute('d',`M${pos(index)} ${top}V${height-24}`);
+    byId(tip).textContent=callback(index);
+  }
+  const indexAt=event=>Math.min(count-1,Math.max(0,Math.floor(((event.clientX-svg.getBoundingClientRect().left)*width/svg.getBoundingClientRect().width-left)*count/(right-left))));
+  svg.onpointermove=event=>show(indexAt(event));
+  svg.onpointerleave=()=>show(candles?45:step);
+  show(candles?45:step);
+}
+function charts(contract){
+  const bars=selected.chart,days=bars.slice(45);
+  const averages=[6,7,8].map((key,index)=>[bars.map(bar=>bar[key]),lineColors[index]]);
+  legend('maLegend',['MA5','MA10','MA20'].map((name,index)=>[name,lineColors[index]]));
+  chart('candles',bars.flatMap(bar=>[bar[2],bar[3],...bar.slice(6,9)]),averages,
+    bars.map((bar,index)=>index===45?'信号日':bar[0].slice(5)),'candleHint',index=>{
+      const bar=bars[index];
+      return `${bar[0]}　开 ${num(bar[1],3)}　高 ${num(bar[2],3)}　低 ${num(bar[3],3)}　收 ${num(bar[4],3)}　成交量 ${num(bar[5]/10000,0)} 万手`;
+    },true);
+  const returns=[0,1].map(side=>[days.map((bar,index)=>contract?.path[index]?.net[side]),lineColors[side]]);
+  legend('returnLegend',[['当日 14:56',lineColors[0]],['次日 09:46–49',lineColors[1]]]);
+  const signals=returns.flatMap(series=>series[0]).filter(valid);
+  if(signals.length)chart('returns',[0,...signals],returns,days.map((bar,index)=>relative(index)),'returnHint',
+    index=>`${days[index][0]}　${relative(index)}　尾盘 ${pct(returns[0][0][index])}　次日 ${pct(returns[1][0][index])}　ETF 收盘 ${pct(selected.etf[index].close)}`);
+  else {put('returns','<p class="info">没有可绘制的收益数据</p>');put('returnHint',cause(contract)||'无有效退出价');}
+  legend('ivLegend',[['ETF 市场 IV',lineColors[2]],['所选合约 IV',lineColors[0]]]);
+  const iv=[[days.map(bar=>bar[9]),lineColors[2]],[days.map((bar,index)=>contract?.path[index]?.risk[0]),lineColors[0]]]
+    .map(([points,tint])=>[points.map(value=>valid(value)?value*100:null),tint]);
+  chart('ivChart',iv.flatMap(series=>series[0]).filter(valid),iv,days.map((bar,index)=>relative(index)),'ivHint',
+    index=>`${days[index][0]}　市场 ${ratio(days[index][9])}　合约 ${ratio(contract?.path[index]?.risk[0])}　市场 IV 分位 ${ratio(days[index][10])}`);
+  const level=slot===reference?'实一':slot.slice(-2);
+  const keys=['近月','次月','首季月'].map(term=>term+level);
+  const lines=keys.map((key,index)=>[days.map((day,offset)=>getNet(selected,key,offset,mode)),lineColors[index]]);
+  const available=lines.flatMap(series=>series[0]).filter(valid);
+  put('termNote',`${mode?'次日早盘':'当日尾盘'}入场 · ${slot===reference?'原基准另列，此图为网格实一':'网格'+level} · 断点表示无有效估价`);
+  legend('termLegend',keys.map((key,index)=>[key+' '+(option(selected,key)?.expiry??'缺档'),lineColors[index]]));
+  if(available.length)chart('termChart',[0,...available],lines,days.map((day,index)=>relative(index)),'termHint',
+    index=>`${days[index][0]}　${keys.map((key,pos)=>`${key} ${pct(lines[pos][0][index])}`).join('　')}`);
+  else {put('termChart','');put('termHint','三个期限均无有效收益，请切换入场时间或档位。');}
+}
+function drawEvent(){
+  const pool=group(),signal=selected.signal,contract=option(selected),days=selected.chart.slice(45);
+  const filtered=signal.entry_qualified===0;
+  put('list',`<p><b>${pool.length} 个信号</b>　<small>◆ 高位过滤</small></p>`+pool.map(event=>
+    `<button class="pick ${selected===event?'active':''}" data-day="${event.day}">${event.day}<small>${event.signal.raw_reason}</small><i>${event.signal.entry_qualified?'':'◆'}</i></button>`).join(''));
+  put('mobileDay',pool.map(event=>`<option ${selected===event?'selected':''}>${event.day}</option>`).join(''));
+  const peak=selected.etf.map(item=>item.high).sort((left,right)=>right[0]-left[0])[0];
+  const trough=selected.etf.map(item=>item.low).sort((left,right)=>left[0]-right[0])[0];
+  const adjacent=offset=>offset?`${offset} 个交易日`:'区间内无';
+  put('profile',`<div class="row"><h2>${selected.day}　<span class="tag">${regimes[signal.regime]} · ${signal.raw_reason}</span>
+    <span class="tag ${filtered?'warn':''}">${filtered?'独立开仓被过滤':'独立开仓合格'}</span>
+    ${signal.baseline_bought_588000?'<span class="tag">基线实际买入</span>':''}</h2>
+    <small>上次信号间隔 ${adjacent(selected.previous)}　下次信号间隔 ${adjacent(selected.following)}</small></div>
+    <div class="metrics">
+    ${metric('14:55 信号价',num(signal.close_1455,3)+' 元','当日 '+pct(signal.ret_1455*100))}
+    ${metric('相对前 5 日均量',num(signal.vm_prev5)+' 倍','相对昨日 '+num(signal.vr_prev)+' 倍')}
+    ${metric('相对前 20 日高点',color(selected.breakout),'前日市场 IV 分位 '+ratio(selected.chart[44][10]))}
+    ${metric('ETF 窗口最高收益',color(peak[0]),peak[1])}
+    ${metric('ETF 窗口最低收益',color(trough[0]),trough[1])}</div>
+    <div class="info">截至信号时　${Object.entries(selected.prior).map(([period,value])=>`近 ${period} 日 ${color(value)}`).join('　')}<br>
+    ${[5,10,20].map((period,index)=>`MA${period} ${num(signal['ma'+period],4)}（${selected.slopes[index]>0?'↑':selected.slopes[index]<0?'↓':'持平'} ${num(Math.abs(selected.slopes[index]),4)}）`).join('　')}
+    ${signal.anchor_date?`<br>开仓参考日 ${String(signal.anchor_date).slice(0,8)}　参考价 ${num(signal.anchor_price_adj,3)}　累计 ${color(signal.anchor_gain*100)}　${signal.regime==='bull'?'R288 上限 40%':'R242 上限 10%'}`:''}</div>`);
+  charts(contract);
+  const state=contract?.states[mode],target=getNet(selected),point=contract?.path[step];
+  const exitGap=valid(target)?num(point.giveback[mode])+' 个百分点':'—';
+  const mark=value=>color(value?.[0]);
+  put('contract',`<div class="row"><h3>${slot}　${contract?`购 ${num(contract.strike,3)}　·　${contract.code}`:'无对应档位'}</h3>
+    <small>${contract?`到期 ${contract.expiry}　信号日剩余 ${contract.dte} 个自然日　乘数 ${contract.multiplier}`:''}</small></div>
+    <div class="metrics">
+    ${metric('ETF '+relative(step)+' 收盘',color(selected.etf[step].close),days[step][0])}
+    ${metric('期权 '+relative(step)+' 净收益',color(target),cause(contract)||'较此前高点回吐 '+exitGap)}
+    ${metric('窗口最高净收益',mark(state?.peak),state?.peak?.[1]??'—')}
+    ${metric('窗口最低净收益',mark(state?.trough),state?.trough?.[1]??'—')}
+    ${metric('有效观察分钟',state?.bars||'—',contract?`最远观察至 ${relative(contract.path.length-1)}`:'—')}</div>
+    <div class="info">${contract?`尾盘入场 ${trade(contract.entries[0])}　｜　次日入场 ${trade(contract.entries[1])}<br>${relative(step)} 退出 ${point?trade(point.exit):'合约已到期'}　·　张数为分钟总成交量，价格为滑点前成交价。`:'该日行权价序列没有这一档，请切换合约。'}</div>`);
+  put('hits',table(['目标','交易日','首次达到','此前最低收益'],data.targets.map(target=>{
+    const hit=state?.hits[target];
+    return [`+${target}%`,hit?relative(hit[2]):'—',hit?hit[0]:state?.bars?'未触及':'无法观察',color(hit?.[1])];
+  }))+`<p class="sub gap">按${mode?'次日早盘':'信号日尾盘'}入场，跟踪至 T+20 或合约到期。目标首次触及前的亏损相对入场成本计算。</p>`);
+  put('chain',table(['合约','代码','到期日','行权价','当日 IV','当日 Δ','入场价','分钟量','尾盘 '+relative(step),'次日 '+relative(step),'当前状态'],data.slots.map(key=>{
+    const candidate=option(selected,key),entry=candidate?.entries[mode];
+    return [`<button data-key="${key}" class="${key===slot?'chosen':''}">${key}</button>`,candidate?.code??'—',candidate?.expiry??'—',num(candidate?.strike,3),ratio(candidate?.path[0].risk[0]),num(candidate?.path[0].risk[1],3),num(entry?.[1],4),entry?.[2]??'—',color(getNet(selected,key,step,0)),color(getNet(selected,key,step,1)),cause(candidate)||'可估算'];
+  })));
+  put('daily',table(['交易日','日期','ETF 收盘收益','尾盘入场','次日入场','日内最高','日内最低','退出价','当日量','IV','Delta','Gamma','Theta','Vega','状态'],days.map((day,index)=>{
+    const item=contract?.path[index],risk=item?.risk;
+    const flag=!index?'信号日':cause(contract,mode,index)||(selected.etf[index].close>0&&item.net[mode]<0?'ETF 涨 / 期权亏':'');
+    return [relative(index),day[0],color(selected.etf[index].close),color(item?.net[0]),color(item?.net[1]),color(item?.high[mode]),color(item?.low[mode]),num(item?.exit?.[1],4),item?.volume??'—',ratio(risk?.[0]),...[1,2,3,4].map(pos=>num(risk?.[pos],3)),flag];
+  })));
+}
+function stats(values){
+  const sorted=values.filter(valid).sort((first,second)=>first-second),size=sorted.length;
+  if(!size)return [0,'—','—','—','—','—'];
+  return [size, color(sorted.reduce((sum,value)=>sum+value,0)/size),
+    color((sorted[Math.floor((size-1)/2)]+sorted[Math.floor(size/2)])/2),
+    ratio(sorted.filter(value=>value>0).length/size),color(sorted[0]),color(sorted.at(-1))];
+}
+function drawCompare(){
+  const pool=group(),read=(event,key=slot)=>getNet(event,key,step,mode);
+  const paired=(events,key,day)=>events.filter(event=>[0,1].every(side=>valid(getNet(event,key,day,side))));
+  const sample=paired(pool,slot,step);
+  const nextValues=sample.map(event=>getNet(event,slot,step,1));
+  const earlyValues=sample.map(event=>getNet(event,slot,step,0));
+  const timing=data.horizons.map(day=>{
+    const matches=paired(pool,slot,day);
+    const both=[0,1].map(side=>stats(matches.map(event=>getNet(event,slot,day,side))));
+    return [relative(day),matches.length,...both.flatMap(values=>values.slice(1,4)),matches.filter(event=>getNet(event,slot,day,0)>getNet(event,slot,day,1)).length];
+  });
+  const central=pool.filter(event=>valid(read(event)));
+  const september=event=>event.day>='2024-09-26'&&event.day<='2024-10-08';
+  const august=event=>event.day.startsWith('2025-08');
+  const scenarios=[['全部可估算',central],['去掉最高一笔',[...central].sort((first,second)=>read(second)-read(first)).slice(1)],
+    ['去掉 2024 年 9/26 至 10/08',central.filter(event=>!september(event))],
+    ['去掉 2025 年 8 月',central.filter(event=>!august(event))],
+    ['同时去掉两轮',central.filter(event=>!september(event)&&!august(event))],
+    ['独立开仓合格',central.filter(event=>event.signal.entry_qualified)],['高位过滤',central.filter(event=>!event.signal.entry_qualified)],
+    ...['2024','2025','2026'].map(year=>[year+' 年',central.filter(event=>event.day.startsWith(year))])];
+  const columns=['样本','均值','中位数','胜率','最低','最高'];
+  const deltaGroups=[[.25,.35],[.35,.45],[.45,.55],[.55,.65],[.65,.8]].map(([lower,upper])=>{
+    const filtered=central.filter(event=>{
+      const delta=option(event).path[0].risk[1];
+      return valid(delta)&&delta>=lower&&(delta<upper||(upper===.8&&delta===upper));
+    });
+    return [num(lower)+' – '+num(upper),...stats(filtered.map(event=>read(event)))];
+  });
+  const compareRows=data.slots.map(key=>{
+    const candidates=pool.filter(event=>valid(read(event,key)));
+    const common=candidates.filter(event=>valid(read(event,reference)));
+    return [`<button class="${key===slot?'chosen':''}" data-key="${key}">${key}</button>`,...stats(candidates.map(event=>read(event,key))),common.length,
+      stats(common.map(event=>read(event,key)))[1],stats(common.map(event=>read(event,reference)))[1],
+      common.filter(event=>read(event,key)>read(event,reference)).length];
+  });
+  const details=pool.map(event=>{
+    const contract=option(event),state=contract?.states[mode];
+    return [`<button data-day="${event.day}">${event.day}</button>`,regimes[event.signal.regime],event.signal.raw_reason,event.signal.entry_qualified?'合格':'过滤',
+      ...data.horizons.map(day=>color(getNet(event,slot,day,mode))),color(state?.peak?.[0]),color(state?.trough?.[0]),color(state?.hits['200']?.[1]),cause(contract)||'可估算'];
+  });
+  const total=stats(central.map(event=>read(event)));
+  put('compare',`<section><div class="row"><h2>${slot} · ${mode?'次日早盘':'信号日尾盘'}入场 · ${relative(step)}</h2><small>单笔权利金收益，信号等权，含估算成本</small></div>
+    <div class="metrics">${metric('可估算 / 信号数',`${total[0]} / ${pool.length}`)}${metric('平均收益',total[1])}${metric('中位收益',total[2])}${metric('胜率',total[3])}${metric('最低收益',total[4])}${metric('最高收益',total[5])}</div>
+    <div class="info">同日同合约可配对 ${sample.length} 组　·　尾盘均值 ${stats(earlyValues)[1]}　·　次日均值 ${stats(nextValues)[1]}。下表按每个期限分别配对，缺失价格不计为零。</div>
+    ${table(['观察日','配对数','尾盘均值','尾盘中位数','尾盘胜率','次日均值','次日中位数','次日胜率','尾盘更优次数'],timing)}</section>
+    <article><h3>逐笔收益与回撤路径</h3><p class="sub">点击日期复盘。极值覆盖最长 20 个交易日。最后一列收益表示首次净赚 200% 前相对入场的最低收益。</p>
+    ${table(['日期','市场','分支','开仓',...data.horizons.map(relative),'窗口最高','窗口最低','达 200% 前最低','当前观察日'],details)}</article>
+    <article><h3>收益集中度 · ${relative(step)}</h3><p class="sub">按信号日剔除指定区间。相邻信号可能共用同一段行情，多次触发不等于多次独立验证。</p>
+    ${table(['样本组',...columns],scenarios.map(([label,events])=>[label,...stats(events.map(event=>read(event)))]))}</article>
+    <article><h3>不同期限与行权价 · ${relative(step)}</h3>
+    <p class="sub">左侧为每档所有可估算信号。右侧仅比较该档与原基准都可估算的日期。各档的共同日期仍可能不同。</p>
+    ${table(['合约',...columns,'共同日期','该档配对均值','原基准配对均值','该档更优次数'],compareRows)}</article>
+    <article><h3>信号日日终 Delta 分组 · ${slot}</h3><p class="sub">只作事后描述。左闭右开，末档含 0.80。区间外与空值不计入。</p>
+    ${table(['Delta',...columns],deltaGroups)}</article>`);
+}
+function render(){
+  byId('detail').hidden=overview;
+  byId('compare').hidden=!overview;
+  for(const [id,active] of [['detailTab',!overview],['compareTab',overview],['early',mode===0],['late',mode===1]]){
+    byId(id).classList.toggle('active',active);
+    byId(id).setAttribute('aria-pressed',String(active));
+  }
+  byId('slot').value=slot;
+  if(overview)drawCompare();
+  else drawEvent();
+}
+function exportDaily(){
+  const rows=[['日期','分支','市场','独立开仓合格','档位','代码','行权价','到期日','自然日DTE','入场方式','入场分钟','入场价格','分钟量','观察日','退出日期','退出分钟','退出价格','分钟量','净收益%','ETF收盘收益%','最高净收益%_当日','最低净收益%_当日','日终IV','Delta','Gamma','Theta','Vega','状态']];
+  for(const event of group())for(const key of data.slots)for(const side of [0,1]){
+    const contract=option(event,key),entry=contract?.entries[side];
+    event.etf.forEach((item,index)=>{
+      const point=contract?.path[index];
+      rows.push([event.day,event.signal.raw_reason,regimes[event.signal.regime],event.signal.entry_qualified,key,contract?.code,contract?.strike,contract?.expiry,contract?.dte,side?'次日':'当日',entry?.[0],entry?.[1],entry?.[2],relative(index),event.chart[45+index][0],point?.exit?.[0],point?.exit?.[1],point?.exit?.[2],point?.net[side],item.close,point?.high[side],point?.low[side],...(point?.risk??Array(5).fill(null)),index?cause(contract,side,index)||'可估算':'信号日']);
+    });
+  }
+  const href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=href;
+  link.download=`588000_${byId('pool').value}_全部合约逐日明细.csv`;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(href),1000);
+}
+put('slot',data.slots.map(key=>`<option>${key}</option>`).join(''));
+put('horizon',data.horizons.map(day=>`<option value="${day}" ${day===step?'selected':''}>${relative(day)}</option>`).join(''));
+function chooseDay(day){
+  selected=group().find(event=>event.day===day);
+  overview=false;
+  render();
+  window.scrollTo(0,0);
+}
+document.onclick=event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  if(button.dataset.day)return chooseDay(button.dataset.day);
+  if(button.dataset.key)slot=button.dataset.key;
+  else if(button.id==='early'||button.id==='late')mode=Number(button.id==='late');
+  else if(button.id==='detailTab'||button.id==='compareTab')overview=button.id==='compareTab';
+  else if(button.id==='download')return exportDaily();
+  render();
+  if(button.dataset.key)window.scrollTo(0,0);
+};
+byId('pool').onchange=()=>{if(!group().includes(selected))selected=group()[0];render();};
+byId('slot').onchange=event=>{slot=event.target.value;render();};
+byId('horizon').onchange=event=>{step=Number(event.target.value);render();};
+byId('mobileDay').onchange=event=>chooseDay(event.target.value);
+render();
+</script>
+</html>
