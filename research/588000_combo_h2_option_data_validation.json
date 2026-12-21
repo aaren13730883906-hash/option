@@ -1,0 +1,241 @@
+{
+  "window": [
+    "2026-07-01",
+    "2026-11-04"
+  ],
+  "signals": 5,
+  "swing_rule_h2_count": 0,
+  "results": [
+    {
+      "day": "2026-09-11",
+      "at": "2026-09-11 09:45:00",
+      "leg": "strong_15m_fallback",
+      "direction": "put",
+      "static_candidates": 30,
+      "loaded_tapes": 30,
+      "cache_issues": [],
+      "selection_counts": {
+        "no_option_trade_at_signal": 13
+      },
+      "eligible_candidates": 2,
+      "chosen": {
+        "option_code": "10011038",
+        "contract_symbol": "科创50沽9月1650",
+        "strike": 1.65,
+        "expiry": "2026-09-23",
+        "dte": 12,
+        "delta": -0.5415840131240706,
+        "implied_volatility": 0.4364053591014817,
+        "signal_option_price": 0.0622,
+        "volume15": 29875.0,
+        "cum_volume": 29875.0,
+        "option_trend_strength": 0.04087975137461153
+      },
+      "trade": {
+        "option_code": "10011038",
+        "entry_time": "2026-09-11 09:46:00",
+        "exit_time": "2026-09-11 13:48:00",
+        "exit_reason": "soft_stop_next_open",
+        "contracts": 79,
+        "net_pnl": -9322.0,
+        "open_contracts": 0,
+        "dte": 12,
+        "strike": 1.65,
+        "fills": [
+          {
+            "time": "2026-09-11 09:46:00",
+            "side": "buy",
+            "qty": 79,
+            "price": 0.0626,
+            "reason": "entry"
+          },
+          {
+            "time": "2026-09-11 13:48:00",
+            "side": "sell",
+            "qty": 79,
+            "price": 0.0512,
+            "reason": "soft_stop_next_open"
+          }
+        ]
+      },
+      "simulate_reason": ""
+    },
+    {
+      "day": "2026-09-14",
+      "at": "2026-09-14 09:45:00",
+      "leg": "strong_15m_fallback",
+      "direction": "put",
+      "static_candidates": 0,
+      "loaded_tapes": 0,
+      "cache_issues": [],
+      "selection_counts": {},
+      "eligible_candidates": 0,
+      "chosen": null,
+      "trade": null,
+      "simulate_reason": "no_eligible_contract"
+    },
+    {
+      "day": "2026-10-13",
+      "at": "2026-10-13 09:45:00",
+      "leg": "strong_15m_fallback",
+      "direction": "put",
+      "static_candidates": 15,
+      "loaded_tapes": 15,
+      "cache_issues": [],
+      "selection_counts": {
+        "iv_unavailable": 1,
+        "no_option_trade_at_signal": 2
+      },
+      "eligible_candidates": 2,
+      "chosen": {
+        "option_code": "10012414",
+        "contract_symbol": "科创50沽10月1450",
+        "strike": 1.45,
+        "expiry": "2026-10-28",
+        "dte": 15,
+        "delta": -0.4601847443375322,
+        "implied_volatility": 0.5296812294004486,
+        "signal_option_price": 0.0591,
+        "volume15": 42303.0,
+        "cum_volume": 42303.0,
+        "option_trend_strength": 0.13363171355498737
+      },
+      "trade": {
+        "option_code": "10012414",
+        "entry_time": "2026-10-13 09:46:00",
+        "exit_time": "2026-10-13 09:53:00",
+        "exit_reason": "soft_stop_next_open",
+        "contracts": 83,
+        "net_pnl": -8715.0,
+        "open_contracts": 0,
+        "dte": 15,
+        "strike": 1.45,
+        "fills": [
+          {
+            "time": "2026-10-13 09:46:00",
+            "side": "buy",
+            "qty": 83,
+            "price": 0.0595,
+            "reason": "entry"
+          },
+          {
+            "time": "2026-10-13 09:53:00",
+            "side": "sell",
+            "qty": 83,
+            "price": 0.0494,
+            "reason": "soft_stop_next_open"
+          }
+        ]
+      },
+      "simulate_reason": ""
+    },
+    {
+      "day": "2026-10-29",
+      "at": "2026-10-29 09:45:00",
+      "leg": "strong_15m_fallback",
+      "direction": "put",
+      "static_candidates": 18,
+      "loaded_tapes": 18,
+      "cache_issues": [],
+      "selection_counts": {
+        "no_option_trade_at_signal": 6
+      },
+      "eligible_candidates": 2,
+      "chosen": {
+        "option_code": "10012578",
+        "contract_symbol": "科创50沽11月1300",
+        "strike": 1.3,
+        "expiry": "2026-11-25",
+        "dte": 27,
+        "delta": -0.43930250865119946,
+        "implied_volatility": 0.48204244904685767,
+        "signal_option_price": 0.0613,
+        "volume15": 19021.0,
+        "cum_volume": 19021.0,
+        "option_trend_strength": 0.20657981066641673
+      },
+      "trade": {
+        "option_code": "10012578",
+        "entry_time": "2026-10-29 09:46:00",
+        "exit_time": "2026-10-29 14:55:00",
+        "exit_reason": "eod_1455",
+        "contracts": 80,
+        "net_pnl": 8720.0,
+        "open_contracts": 0,
+        "dte": 27,
+        "strike": 1.3,
+        "fills": [
+          {
+            "time": "2026-10-29 09:46:00",
+            "side": "buy",
+            "qty": 80,
+            "price": 0.06,
+            "reason": "entry"
+          },
+          {
+            "time": "2026-10-29 14:55:00",
+            "side": "sell",
+            "qty": 80,
+            "price": 0.0713,
+            "reason": "eod_1455"
+          }
+        ]
+      },
+      "simulate_reason": ""
+    },
+    {
+      "day": "2026-10-29",
+      "at": "2026-10-29 10:00:00",
+      "leg": "strong_15m_fallback",
+      "direction": "put",
+      "static_candidates": 18,
+      "loaded_tapes": 18,
+      "cache_issues": [],
+      "selection_counts": {
+        "no_option_trade_at_signal": 6
+      },
+      "eligible_candidates": 2,
+      "chosen": {
+        "option_code": "10012578",
+        "contract_symbol": "科创50沽11月1300",
+        "strike": 1.3,
+        "expiry": "2026-11-25",
+        "dte": 27,
+        "delta": -0.45307188467447945,
+        "implied_volatility": 0.4808799838880077,
+        "signal_option_price": 0.0638,
+        "volume15": 29789.0,
+        "cum_volume": 48810.0,
+        "option_trend_strength": 0.22592339231483116
+      },
+      "trade": {
+        "option_code": "10012578",
+        "entry_time": "2026-10-29 10:01:00",
+        "exit_time": "2026-10-29 14:55:00",
+        "exit_reason": "eod_1455",
+        "contracts": 77,
+        "net_pnl": 5775.0,
+        "open_contracts": 0,
+        "dte": 27,
+        "strike": 1.3,
+        "fills": [
+          {
+            "time": "2026-10-29 10:01:00",
+            "side": "buy",
+            "qty": 77,
+            "price": 0.0634,
+            "reason": "entry"
+          },
+          {
+            "time": "2026-10-29 14:55:00",
+            "side": "sell",
+            "qty": 77,
+            "price": 0.0713,
+            "reason": "eod_1455"
+          }
+        ]
+      },
+      "simulate_reason": ""
+    }
+  ]
+}

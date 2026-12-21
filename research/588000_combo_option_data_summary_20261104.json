@@ -1,0 +1,145 @@
+{
+  "window": [
+    "2026-07-01",
+    "2026-11-04"
+  ],
+  "sessions": 85,
+  "etf_daily": {
+    "h2_rows": 85,
+    "first": "2026-07-01",
+    "last": "2026-11-04",
+    "min_bar_count": 241
+  },
+  "risk_indicators": {
+    "h2_dates": 85,
+    "h2_rows": 14410,
+    "frozen_end": "2026-11-04"
+  },
+  "option_daily": {
+    "h2_dates": 85,
+    "h2_rows": 14410,
+    "contracts": 360,
+    "rows_with_close": 14076,
+    "rows_without_quote": 334,
+    "matches_h2_risk_rows": true,
+    "quote_cache_files": 85
+  },
+  "market_iv": {
+    "h2_dates": 85,
+    "h2_rows": 85,
+    "sample_contracts_min": 8,
+    "sample_contracts_max": 28,
+    "market_iv_min": 0.331,
+    "market_iv_max": 0.6985,
+    "null_rows": 0
+  },
+  "signals": {
+    "total": 5,
+    "by_leg": {
+      "strong_15m_fallback": 5
+    },
+    "swing_rule_h2_count": 0,
+    "dates": [
+      {
+        "day": "2026-09-11",
+        "at": "2026-09-11 09:45:00",
+        "leg": "strong_15m_fallback",
+        "direction": "put"
+      },
+      {
+        "day": "2026-09-14",
+        "at": "2026-09-14 09:45:00",
+        "leg": "strong_15m_fallback",
+        "direction": "put"
+      },
+      {
+        "day": "2026-10-13",
+        "at": "2026-10-13 09:45:00",
+        "leg": "strong_15m_fallback",
+        "direction": "put"
+      },
+      {
+        "day": "2026-10-29",
+        "at": "2026-10-29 09:45:00",
+        "leg": "strong_15m_fallback",
+        "direction": "put"
+      },
+      {
+        "day": "2026-10-29",
+        "at": "2026-10-29 10:00:00",
+        "leg": "strong_15m_fallback",
+        "direction": "put"
+      }
+    ]
+  },
+  "requirements": {
+    "candidate_contract_days": 81,
+    "unique_contract_days": 63,
+    "cached_unique_pairs": 63,
+    "missing_unique_pairs": 0
+  },
+  "validation": {
+    "results": [
+      {
+        "day": "2026-09-11",
+        "at": "2026-09-11 09:45:00",
+        "static_candidates": 30,
+        "eligible_candidates": 2,
+        "chosen": "10011038",
+        "trade_complete": true,
+        "exit_reason": "soft_stop_next_open",
+        "message": ""
+      },
+      {
+        "day": "2026-09-14",
+        "at": "2026-09-14 09:45:00",
+        "static_candidates": 0,
+        "eligible_candidates": 0,
+        "chosen": null,
+        "trade_complete": false,
+        "exit_reason": null,
+        "message": "no_eligible_contract"
+      },
+      {
+        "day": "2026-10-13",
+        "at": "2026-10-13 09:45:00",
+        "static_candidates": 15,
+        "eligible_candidates": 2,
+        "chosen": "10012414",
+        "trade_complete": true,
+        "exit_reason": "soft_stop_next_open",
+        "message": ""
+      },
+      {
+        "day": "2026-10-29",
+        "at": "2026-10-29 09:45:00",
+        "static_candidates": 18,
+        "eligible_candidates": 2,
+        "chosen": "10012578",
+        "trade_complete": true,
+        "exit_reason": "eod_1455",
+        "message": ""
+      },
+      {
+        "day": "2026-10-29",
+        "at": "2026-10-29 10:00:00",
+        "static_candidates": 18,
+        "eligible_candidates": 2,
+        "chosen": "10012578",
+        "trade_complete": true,
+        "exit_reason": "eod_1455",
+        "message": ""
+      }
+    ]
+  },
+  "h2_intraday_cache_files_total": 243,
+  "fetch_history": {
+    "risk_missing_dates_fetched": 59,
+    "etf_daily_rows_appended_from_local_1m": 68,
+    "option_daily_missing_dates_fetched": 75,
+    "option_daily_partial_dates_supplemented": 10,
+    "option_daily_partial_rows_added": 1706,
+    "option_1m_pairs_preexisting": 2,
+    "option_1m_pairs_newly_fetched": 61
+  }
+}
